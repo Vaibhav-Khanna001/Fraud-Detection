@@ -32,3 +32,16 @@ def best_threshold(y, scores):
     total = precision + recall
     f1 = np.divide(2 * precision * recall, total, out=np.zeros_like(total), where=total > 0)
     return float(thresholds[f1.argmax()])
+
+
+def intervals(result, resamples=10_000, seed=42):
+    """95% ranges for precision and recall, from redrawing the test rows at random."""
+    names = ["frauds_caught", "false_alarms", "frauds_missed", "genuine_passed"]
+    counts = np.array([result[name] for name in names])
+    total = counts.sum()
+    draws = np.random.default_rng(seed).multinomial(total, counts / total, resamples)
+    caught, alarms, missed, _ = draws.T
+    return {
+        "precision": np.percentile(caught / (caught + alarms), [2.5, 97.5]).tolist(),
+        "recall": np.percentile(caught / (caught + missed), [2.5, 97.5]).tolist(),
+    }

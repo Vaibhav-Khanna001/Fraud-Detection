@@ -1,0 +1,13 @@
+{
+  "default_pr_auc": 0.3560475040065235,
+  "tuned_pr_auc": 0.35850861856057115,
+  "settings": {
+    "scale_pos_weight": 774.7187563503353,
+    "colsample_bytree": 0.9861021229056552,
+    "learning_rate": 0.1035041273903399,
+    "max_depth": 7,
+    "min_child_weight": 9,
+    "n_estimators": 256,
+    "subsample": 0.9208787923016158
+  }
+}

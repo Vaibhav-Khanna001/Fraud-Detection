@@ -21,13 +21,28 @@ Scores on the 20% of payments held back for the final test:
 
 Accuracy isn't used, because a model that never flags anything would be 99.8% accurate on the card payments.
 
+## The two datasets compared
+
+| | Credit cards | Online payments |
+|---|---|---|
+| Source | Real, two days in 2013 | Simulated |
+| Payments | 284,807 | 6,362,620 |
+| Frauds | 492 (0.17%) | 8,213 (0.13%) |
+| What the model sees | 28 anonymised columns, amount and hour | Payment type, amount and hour |
+| Best model | XGBoost | XGBoost |
+| Final PR AUC | 0.87 | 0.34 |
+
+PR AUC sums up precision and recall across every cut-off, from 0 to 1. Higher is better.
+
+The same method works well on one dataset and poorly on the other. Size isn't the reason, as the online dataset is 22 times larger. The difference is what the model can see: the card data has 28 detailed columns, while the online data has little beyond the type, amount and hour once the leaked columns are removed. With those columns put back, the online score on validation data jumps from 0.36 to 0.95, but only because they give away the answer.
+
 ## What I found
 
 **1. Undersampling is a poor way to balance this data.** It evens out the classes by discarding genuine payments, which leaves 566 of 170,291 card payments to learn from. The model sees so few genuine payments that it flags thousands of them. Class weights keep every payment and make each missed fraud count more.
 
 ![PR AUC by balancing method for both datasets](results/balancing.png)
 
-SMOTE and class weights score about the same. I chose class weights because they are faster and add no artificial data.
+SMOTE and class weights score about the same. I chose class weights because they add no artificial data.
 
 **2. The online dataset gives away the answer.** In this simulation, one rule catches 8,008 of 8,213 frauds with 0 false alarms: the payment equals the sender's whole balance and leaves the account empty. The author of the [PaySim dataset](https://www.kaggle.com/datasets/ealaxi/paysim1) it comes from warns that the balance columns must not be used for fraud detection. I left them out, which makes the task much harder and the score honest.
 
@@ -37,7 +52,7 @@ SMOTE and class weights score about the same. I chose class weights because they
 
 ## How it was tested
 
-- Payments are split into 60% training, 20% validation and 20% test, each with the same fraud rate.
+- Payments are split into 60% training, 20% validation and 20% test, each with nearly the same fraud rate.
 - Rows that repeat across the splits are removed from training and validation.
 - Models, settings and cut-offs were chosen on training and validation data. The test set was used only for the final scores.
 - XGBoost beat Logistic Regression and Random Forest on validation data for both datasets.
@@ -66,6 +81,7 @@ Then run these in order. Replace `credit` with `online` for the other dataset.
 | Command | What it does |
 |---|---|
 | `python imbalance.py credit` | Compares the balancing methods |
+| `python imbalance.py online --balances` | Repeats it with the leaked balance columns |
 | `python compare_models.py credit` | Compares three models |
 | `python tune.py credit` | Chooses the XGBoost settings |
 | `python final.py credit` | Scores the baseline and the final model on the test set |

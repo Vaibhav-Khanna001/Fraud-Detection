@@ -42,3 +42,13 @@ def test_other_numbers_match_saved_results():
         f"recall between {recall[0]:.0%} and {recall[1]:.0%}",
     ):
         assert text in README
+
+
+def test_dataset_comparison_matches_saved_results():
+    credit, online = (saved(f"{name}_final")["final"] for name in ("credit", "online"))
+    assert f"| Final PR AUC | {credit['pr_auc']:.2f} | {online['pr_auc']:.2f} |" in README
+    clean, leaked = (
+        saved(name)["Class weights"]["at_0.5"]["pr_auc"]
+        for name in ("online_imbalance", "online_imbalance_with_balances")
+    )
+    assert f"jumps from {clean:.2f} to {leaked:.2f}" in README

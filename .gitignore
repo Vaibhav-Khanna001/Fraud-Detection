@@ -1,0 +1,10 @@
+kaggle.json
+data/
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+results/quick/
+CLAUDE.md
+.claude/

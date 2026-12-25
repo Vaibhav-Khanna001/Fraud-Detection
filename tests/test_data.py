@@ -28,3 +28,10 @@ def test_balances_and_label_are_not_features_by_default():
     df = pd.DataFrame({name: [1.0] for name in ["amount", *BALANCES, "fraud"]})
     assert list(features(df)[0]) == ["amount"]
     assert list(features(df, balances=True)[0]) == ["amount", *BALANCES]
+
+
+def test_running_time_becomes_hour_of_day():
+    online = pd.DataFrame({"step": [25], "fraud": [0]})
+    credit = pd.DataFrame({"Time": [90000.0], "fraud": [0]})  # 25 hours in seconds
+    assert features(online)[0].to_dict("list") == {"hour": [1]}
+    assert features(credit)[0].to_dict("list") == {"hour": [1]}

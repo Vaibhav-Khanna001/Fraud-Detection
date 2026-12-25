@@ -45,8 +45,14 @@ def split(df):
 
 
 def features(df, balances=False):
-    """Return X and y. Balance columns may leak the answer, so they are off by default."""
+    """Return X and y. Balance columns leak the answer, so they are off by default."""
     X = df.drop(columns="fraud")
+    # Both files count time from the first payment. A model can memorise those exact
+    # moments, which is no help on future payments, so keep only the hour of the day.
+    if "step" in X:
+        X["hour"] = X.pop("step") % 24
+    if "Time" in X:
+        X["hour"] = X.pop("Time") // 3600 % 24
     if not balances:
         X = X.drop(columns=BALANCES, errors="ignore")
     return X, df["fraud"]

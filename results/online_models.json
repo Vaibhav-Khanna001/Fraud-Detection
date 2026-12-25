@@ -1,0 +1,35 @@
+{
+  "Logistic Regression": {
+    "precision": 0.06329549363605091,
+    "recall": 0.11219512195121951,
+    "f1": 0.08093248295579503,
+    "pr_auc": 0.022217744484551067,
+    "threshold": 0.9910642498431725,
+    "frauds_caught": 184,
+    "frauds_missed": 1456,
+    "false_alarms": 2723,
+    "genuine_passed": 1268127
+  },
+  "Random Forest": {
+    "precision": 0.5292987512007685,
+    "recall": 0.3359756097560976,
+    "f1": 0.41104065647146587,
+    "pr_auc": 0.3107913388937001,
+    "threshold": 0.9900725020415253,
+    "frauds_caught": 551,
+    "frauds_missed": 1089,
+    "false_alarms": 490,
+    "genuine_passed": 1270360
+  },
+  "XGBoost": {
+    "precision": 0.5471887550200804,
+    "recall": 0.3323170731707317,
+    "f1": 0.41350531107738997,
+    "pr_auc": 0.3560475040065235,
+    "threshold": 0.9943404197692871,
+    "frauds_caught": 545,
+    "frauds_missed": 1095,
+    "false_alarms": 451,
+    "genuine_passed": 1270399
+  }
+}
